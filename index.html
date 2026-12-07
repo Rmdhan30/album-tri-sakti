@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102d24">
+
+<title>Waterfall Memories</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #10251e;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* PEMBUKA */
+
+.hero {
+    min-height: 100svh;
+    background: #10251e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.hero p {
+    letter-spacing: 5px;
+    font-size: 11px;
+    color: #c1e5d0;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 9vw, 85px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow: 0 5px 25px #000;
+}
+
+.hero span {
+    color: #a9d8b7;
+}
+
+.hero h3 {
+    font-weight: 300;
+    margin-top: 20px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.hero button {
+    margin-top: 35px;
+    padding: 15px 35px;
+    border: 1px solid white;
+    background: rgba(255,255,255,.13);
+    color: white;
+    border-radius: 40px;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+.hero button:hover {
+    background: white;
+    color: #173d2c;
+}
+
+/* NAVBAR */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(12,35,27,.9);
+    backdrop-filter: blur(15px);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* SECTION */
+
+section {
+    padding: 75px 7%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading small {
+    color: #9ac8a9;
+    letter-spacing: 4px;
+}
+
+.heading h2 {
+    font-size: clamp(28px, 5vw, 43px);
+    margin-top: 12px;
+}
+
+.heading p {
+    color: #bdcfc3;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* GALERI FOTO */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    aspect-ratio: 4/5;
+    cursor: pointer;
+    background: #29483b;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.photo:hover img {
+    transform: scale(1.08);
+}
+
+.photo p {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px 12px 15px;
+    background: linear-gradient(transparent,rgba(0,0,0,.8));
+    font-size: 13px;
+}
+
+/* GALERI VIDEO */
+
+.video-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.video-card {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1c392e;
+}
+
+.video-card video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: black;
+}
+
+.video-card p {
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* TENTANG */
+
+.about {
+    text-align: center;
+    background: #19372b;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.9;
+    color: #d1e0d6;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #a7c3b0;
+    font-size: 12px;
+}
+
+/* FULLSCREEN FOTO */
+
+.viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0,0,0,.95);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.viewer img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE HP */
+
+@media(max-width: 700px) {
+
+    nav {
+        gap: 20px;
+        padding: 15px 5px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 55px 17px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .photo {
+        border-radius: 10px;
+    }
+
+    .photo p {
+        font-size: 11px;
+        padding: 20px 8px 10px;
+    }
+
+    .video-gallery {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .heading {
+        margin-bottom: 28px;
+    }
+}
+
+@media(max-width: 360px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   ANIMASI WATERFALL MEMORIES
+========================= */
+
+/* PEMBUKA */
+
+.hero {
+    animation: heroAppear 1.5s ease;
+    overflow: hidden;
+}
+
+.hero h1 {
+    animation: titleAppear 1.5s ease both;
+}
+
+.hero p,
+.hero h3 {
+    animation: fadeUp 1.5s ease both;
+    animation-delay: .3s;
+}
+
+.hero button {
+    animation: fadeUp 1.5s ease both;
+    animation-delay: .6s;
+    transition: .4s ease;
+}
+
+.hero button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 8px 30px rgba(130,255,170,.3);
+}
+
+/* JUDUL SECTION */
+
+.heading {
+    animation: fadeUp 1s ease both;
+}
+
+/* FOTO */
+
+.photo {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        box-shadow .4s ease;
+}
+
+.photo.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.photo:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+}
+
+/* VIDEO */
+
+.video-card {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: .8s ease;
+}
+
+.video-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* STORY */
+
+.about {
+    animation: fadeUp 1s ease both;
+}
+
+/* NAVBAR */
+
+nav {
+    transition: background .4s ease;
+}
+
+nav a {
+    transition: .3s ease;
+}
+
+nav a:hover {
+    color: #a9e6b8;
+    transform: translateY(-3px);
+}
+
+/* KEYFRAMES */
+
+@keyframes heroAppear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes titleAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PENGGUNA YANG MEMATIKAN ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =================================
+   CINEMATIC OPENING
+================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100svh;
+}
+
+/* Lapisan background bergerak */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url('assets/background.jpg') center/cover no-repeat;
+    transform: scale(1.12);
+    animation: cinematicZoom 18s ease-in-out infinite alternate;
+}
+
+/* Lapisan gelap cinematic */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.25),
+            rgba(0,0,0,.2) 40%,
+            rgba(0,15,10,.8)
+        );
+}
+
+/* Semua tulisan */
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Label pembuka */
+
+.hero p {
+    opacity: 0;
+    animation: cinematicText 1.2s ease forwards;
+    animation-delay: .5s;
+    letter-spacing: 6px;
+}
+
+/* Judul utama */
+
+.hero h1 {
+    opacity: 0;
+    animation: cinematicTitle 1.5s ease forwards;
+    animation-delay: 1s;
+    text-shadow: 0 5px 30px rgba(0,0,0,.7);
+}
+
+/* Subjudul */
+
+.hero h3 {
+    opacity: 0;
+    animation: cinematicText 1.3s ease forwards;
+    animation-delay: 1.8s;
+}
+
+/* Tombol */
+
+.hero button {
+    opacity: 0;
+    animation: cinematicButton 1.2s ease forwards;
+    animation-delay: 2.3s;
+    box-shadow: 0 5px 25px rgba(0,0,0,.25);
+}
+
+.hero button:hover {
+    transform: translateY(-5px) scale(1.06);
+    background: white;
+    color: #173d2c;
+    box-shadow: 0 8px 35px rgba(160,255,190,.3);
+}
+
+/* ANIMASI */
+
+@keyframes cinematicZoom {
+    from {
+        transform: scale(1.08);
+    }
+    to {
+        transform: scale(1.22);
+    }
+}
+
+@keyframes cinematicTitle {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+        letter-spacing: 8px;
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: normal;
+        filter: blur(0);
+    }
+}
+
+@keyframes cinematicText {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cinematicButton {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: 100svh;
+        padding: 25px 18px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 11vw, 60px);
+        line-height: 1.15;
+    }
+
+    .hero p {
+        font-size: 10px;
+        letter-spacing: 4px;
+    }
+
+    .hero h3 {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .hero button {
+        padding: 14px 28px;
+    }
+}
+
+/* AKSESIBILITAS */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero p,
+    .hero h1,
+    .hero h3,
+    .hero button {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+
+/* TRANSISI MASUK KE ALBUM */
+
+body {
+    scroll-behavior: smooth;
+}
+
+#foto,
+#video,
+#about {
+    scroll-margin-top: 70px;
+}
+
+.hero.leaving {
+    animation: openingExit 1s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes openingExit {
+    to {
+        opacity: 0;
+        transform: scale(1.04);
+        filter: blur(8px);
+    }
+}
+
+
+/* OPTIMASI PERFORMA: khusus perangkat layar kecil */
+@media (max-width: 700px) {
+    html, body {
+        scroll-behavior: auto !important;
+    }
+
+    /* Hilangkan blur/transparansi berat pada perangkat mobile */
+    nav {
+        background: #102d24 !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .hero button {
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    /* Background pembuka tetap sama, tetapi tidak terus diperbesar */
+    .hero::before {
+        animation: none !important;
+        transform: none !important;
+        background-position: center;
+    }
+
+    /* Hindari filter blur dan animasi teks bertumpuk */
+    .hero p,
+    .hero h1,
+    .hero h3,
+    .hero button {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        letter-spacing: normal;
+    }
+
+    /* Animasi kartu dibuat singkat dan ringan */
+    .photo,
+    .video-card {
+        transition: opacity .25s ease, transform .25s ease !important;
+        transition-delay: 0s !important;
+        transform: translateY(8px);
+        box-shadow: none !important;
+    }
+
+    .photo.show,
+    .video-card.show {
+        transform: translateY(0);
+    }
+
+    .photo:hover,
+    .photo:hover img,
+    .hero button:hover,
+    nav a:hover {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+    .photo img {
+        transition: none !important;
+    }
+
+    .video-card video {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Perangkat yang meminta pengurangan gerakan */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .photo,
+    .video-card,
+    .hero p,
+    .hero h1,
+    .hero h3,
+    .hero button {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PEMBUKA -->
+
+<header class="hero">
+    <p>WACANA TIME</p>
+
+    <h1>Tri Sakti<br><span>Waterfall.</span></h1>
+
+    <h3>moments in tri sakti</h3>
+
+    <button onclick="document.getElementById('foto').scrollIntoView()">
+        Explore Memories ↓
+    </button>
+</header>
+
+<!-- NAVBAR -->
+
+<nav>
+    <a href="#foto">Photos</a>
+    <a href="#video">Videos</a>
+    <a href="#about">Story</a>
+</nav>
+
+<!-- FOTO -->
+
+<section id="foto">
+
+    <div class="heading">
+        <small>OUR GALLERY</small>
+        <h2>Tri Sakti Memories</h2>
+        <p>cerita indah di tri sakti.</p>
+    </div>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img loading="eager" decoding="async" src="assets/foto1.jpg" alt="Air terjun 1">
+            <p>Alfin</p>
+        </div>
+
+        <div class="photo">
+            <img loading="eager" decoding="async" src="assets/foto2.jpg" alt="Air terjun 2">
+            <p>Giovano</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto3.jpg" alt="Air terjun 3">
+            <p>Dika</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto4.jpg" alt="Air terjun 4">
+            <p>Nailah</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto5.jpg" alt="Air terjun 5">
+            <p>Viona</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto6.jpg" alt="Air terjun 6">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto7.jpg" alt="Air terjun 7">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto8.jpg" alt="Air terjun 8">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto9.jpg" alt="Air terjun 9">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto10.jpg" alt="Air terjun 10">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto11.jpg" alt="Air terjun 11">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto12.jpg" alt="Air terjun 12">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto13.jpg" alt="Air terjun 13">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto14.jpg" alt="Air terjun 14">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto15.jpg" alt="Air terjun 15">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto16.jpg" alt="Air terjun 16">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto17.jpg" alt="Air terjun 17">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto18.jpg" alt="Air terjun 18">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto19.jpg" alt="Air terjun 19">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto20.jpg" alt="Air terjun 20">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto21.jpg" alt="Air terjun 21">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto22.jpg" alt="Air terjun 22">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto23.jpg" alt="Air terjun 23">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto24.jpg" alt="Air terjun 24">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto25.jpg" alt="Air terjun 25">
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="photo">
+            <img loading="lazy" decoding="async" src="assets/foto26.jpg" alt="Air terjun 26">
+            <p>Tri Sakti</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEO -->
+
+<section id="video">
+
+    <div class="heading">
+        <small>MOVING MEMORIES</small>
+        <h2>Our Videos</h2>
+        <p>Kenangan yang tersimpan dalam setiap gerakan.</p>
+    </div>
+
+    <div class="video-gallery">
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video1.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video2.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video3.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video4.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video5.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video6.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video7.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video8.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video9.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video10.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video11.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video12.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video13.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video14.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video15.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video16.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video17.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video18.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video19.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video20.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video21.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video22.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video23.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video24.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+        <div class="video-card">
+            <video controls playsinline preload="none">
+                <source data-src="assets/video25.mp4" type="video/mp4">
+            </video>
+            <p>Tri Sakti</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- STORY -->
+
+<section class="about" id="about">
+
+    <div class="heading">
+        <small>OUR STORY</small>
+        <h2>A Day to Remember</h2>
+    </div>
+
+    <p>
+        Terkadang, perjalanan sederhana menjadi kenangan
+        yang paling berharga. Suara air terjun, udara yang
+        sejuk, pemandangan hijau, dan kebersamaan menjadi
+        bagian dari cerita yang tidak terlupakan.
+    </p>
+
+</section>
+
+<footer>
+    Made with memories & nature.
+    <br><br>
+    © 2026 Waterfall Memories
+</footer>
+
+<!-- VIEWER FOTO -->
+
+<div class="viewer" id="viewer">
+    <span class="close" onclick="closeViewer()">×</span>
+    <img loading="lazy" decoding="async" id="viewerImage" src="" alt="Foto fullscreen">
+</div>
+
+<!-- MUSIK -->
+
+<audio id="music" src="assets/musik.mp3" loop></audio>
+
+<script>
+
+// FOTO FULLSCREEN
+
+const photos = document.querySelectorAll('.photo img');
+const viewer = document.getElementById('viewer');
+const viewerImage = document.getElementById('viewerImage');
+
+photos.forEach(photo => {
+    photo.addEventListener('click', () => {
+        viewerImage.src = photo.src;
+        viewer.style.display = 'flex';
+    });
+});
+
+function closeViewer() {
+    viewer.style.display = 'none';
+}
+
+viewer.addEventListener('click', e => {
+    if (e.target === viewer) closeViewer();
+});
+
+// MUSIK
+
+const music = document.getElementById('music');
+
+
+
+// ANIMASI RINGAN: aktifkan elemen saat mendekati layar
+const animatedElements = document.querySelectorAll('.photo, .video-card');
+
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.05, rootMargin: '80px 0px' });
+
+    animatedElements.forEach(element => revealObserver.observe(element));
+} else {
+    animatedElements.forEach(element => element.classList.add('show'));
+}
+
+// Video baru dimuat saat mendekati layar, dan dijeda saat jauh dari layar.
+const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        const video = entry.target;
+
+        if (entry.isIntersecting) {
+            const source = video.querySelector('source[data-src]');
+            if (source) {
+                source.src = source.dataset.src;
+                source.removeAttribute('data-src');
+                video.load();
+            }
+        } else if (!video.paused) {
+            video.pause();
+        }
+    });
+}, { rootMargin: '350px 0px', threshold: 0.01 });
+
+document.querySelectorAll('.video-card video').forEach(video => {
+    video.preload = 'none';
+    videoObserver.observe(video);
+});
+
+// Tombol Explore: satu event saja agar tidak menjalankan dua transisi bersamaan.
+const exploreButton = document.querySelector('.hero button');
+const heroSection = document.querySelector('.hero');
+
+exploreButton.addEventListener('click', () => {
+    if (music) music.play().catch(() => {});
+
+    // Pada HP, langsung pindah tanpa animasi keluar yang berat.
+    if (window.matchMedia('(max-width: 700px)').matches ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.getElementById('foto').scrollIntoView({ behavior: 'auto' });
+        return;
+    }
+
+    heroSection.classList.add('leaving');
+    window.setTimeout(() => {
+        document.getElementById('foto').scrollIntoView({ behavior: 'smooth' });
+        heroSection.classList.remove('leaving');
+    }, 350);
+});
+</script>
+
+
+</body>
+</html>
+```
